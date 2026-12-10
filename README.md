@@ -1,4 +1,4 @@
-# OCB Water Shader Mod  - 7 Days to Die (V2.1) Addon
+# OCB Water Shader Mod  - 7 Days to Die (V3.4) Addon
 
 Replacing vanilla water shader with an improved version [based on][4]:  
 https://github.com/nvjob/nvjob-water-shader-simple-and-fast
@@ -209,7 +209,7 @@ ws set o _NormalMap1 7,13 // set uv offset
 
 ## Changelog
 
-### Unreleased
+### Version 0.6.0
 
 - Update the water shader mod for compatibility with 7 Days to Die V3.4
 - Correct independent wind rotation speeds used in water shader animations
