@@ -267,9 +267,9 @@ public class WaterXmlConfig
         var path_dist = is_metal ? MetalShaderDistPath : ShaderDistPath;
         path_near = new DataLoader.DataPathIdentifier(string.Format(path_near.AssetName, quality), path_near.BundlePath);
         path_dist = new DataLoader.DataPathIdentifier(string.Format(path_dist.AssetName, quality), path_dist.BundlePath);
-        Log.Out("Load detail water shader {0}", path_near.AssetName);
+        Log.Out("[OcbWaterShader] Load detail water shader {0}", path_near.AssetName);
         if (path_near.IsBundle) ShaderNear = DataLoader.LoadAsset<Shader>(path_near);
-        Log.Out("Load distant water shader {0}", path_dist.AssetName);
+        Log.Out("[OcbWaterShader] Load distant water shader {0}", path_dist.AssetName);
         if (path_dist.IsBundle) ShaderDist = DataLoader.LoadAsset<Shader>(path_dist);
         if (Albedo1Path.IsBundle) Albedo1 = DataLoader.LoadAsset<Texture>(Albedo1Path);
         if (Albedo2Path.IsBundle) Albedo2 = DataLoader.LoadAsset<Texture>(Albedo2Path);
@@ -282,18 +282,18 @@ public class WaterXmlConfig
         {
             mesh.material.shader = ShaderNear;
             SetupWaterMaterial(mesh.material);
-            Log.Out("Loaded detail water shader => {0}", ShaderNear);
+            Log.Out("[OcbWaterShader] Loaded detail water shader => {0}", ShaderNear);
         }
         // Load the distant water shader
         if (ShaderDistPath.IsBundle)
         {
             mesh.materialDistant.shader = ShaderDist;
             SetupWaterMaterial(mesh.materialDistant);
-            Log.Out("Loaded distant water shader => {0}", ShaderDist);
+            Log.Out("[OcbWaterShader] Loaded distant water shader => {0}", ShaderDist);
         }
     }
 
-    [HarmonyPatch(typeof(WorldGlobalFromXml), "Load")]
+    [HarmonyPatch(typeof(WorldGlobalFromXml), nameof(WorldGlobalFromXml.Load))]
     static class PatchWorldGlobalFromXmlLoad
     {
         static void Prefix(XmlFile _xmlFile)

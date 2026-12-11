@@ -209,6 +209,11 @@ ws set o _NormalMap1 7,13 // set uv offset
 
 ## Changelog
 
+### Unreleased
+
+- Update the water shader mod for compatibility with 7 Days to Die V3.4
+- Correct independent wind rotation speeds used in water shader animations
+
 ### Version 0.5.0
 
 - Update for 7D2D V2.0 (b295)

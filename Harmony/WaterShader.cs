@@ -11,7 +11,7 @@ public class OcbWaterShader : IModApi
     public void InitMod(Mod mod)
     {
         if (GameManager.IsDedicatedServer) return;
-        Log.Out("OCB Harmony Patch: " + GetType().ToString());
+        Log.Out("[OcbWaterShader] OCB Harmony Patch: " + GetType().ToString());
         Harmony harmony = new Harmony(GetType().ToString());
         harmony.PatchAll(Assembly.GetExecutingAssembly());
         ModEvents.GameShutdown.RegisterHandler(OnGameShutdown);
@@ -24,7 +24,7 @@ public class OcbWaterShader : IModApi
     }
 
     // Hook to load our own water shader by quality
-    [HarmonyPatch(typeof(MeshDescription), "SetWaterQuality")]
+    [HarmonyPatch(typeof(MeshDescription), nameof(MeshDescription.SetWaterQuality))]
     static class MeshDescriptionSetWaterQualityPatch
     {
         static bool Prefix()
@@ -45,31 +45,8 @@ public class OcbWaterShader : IModApi
         }
     }
 
-/*
-    // Was only required to do the reflection?
-    [HarmonyPatch(typeof(UnityDistantTerrainTest), "LoadTerrain")]
-    static class PatchLoadTerrain
-    {
-        static void Prefix()
-        {
-            if (GameManager.IsDedicatedServer || MeshDescription.meshes == null) return;
-            if (MeshDescription.MESH_WATER >= MeshDescription.meshes.Length) return;
-            MeshDescription mesh = MeshDescription.meshes[MeshDescription.MESH_WATER];
-            if (GameManager.Instance.World.ChunkCache.ChunkProvider is ChunkProviderGenerateWorldFromRaw provider)
-            {
-                var size = provider.GetWorldSize();
-                var dim = new Vector2(size.x, size.y);
-                mesh.material.SetVector("_WorldDim", dim);
-                mesh.materialDistant.SetVector("_WorldDim", dim);
-                if (!GameManager.Instance.gameObject.GetComponent<OcbNvWaterShaders>())
-                    GameManager.Instance.gameObject.AddComponent<OcbNvWaterShaders>();
-            }
-        }
-    }
-*/
-
     // Hook to animate the wind zone a bit more than vanilla
-    [HarmonyPatch(typeof(WeatherManager), "WindFrameUpdate")]
+    [HarmonyPatch(typeof(WeatherManager), nameof(WeatherManager.WindFrameUpdate))]
     static class WeatherManagerWindFrameUpdate
     {
 
@@ -79,17 +56,15 @@ public class OcbWaterShader : IModApi
         static Vector2 wVectorX = new Vector2(0, 0);
         static Vector2 wVectorY = new Vector2(0, 0);
 
-        static void Postfix(float ___windTime /*,
-            WindZone ___windZone, float ___windGust,
-            float ___windGustStep, float ___windGustTime*/)
+        static void Postfix(WeatherManager __instance)
         {
 
 // when windspeed is low, randomize wind direction more
 // realize different water and wave movements here
 // make speed pow(wind, 0.5) (fast increasing, but still 1)
 
-            var ax = Quaternion.AngleAxis(___windTime * RotateSpeed.x, Vector3.forward);
-            var ay = Quaternion.AngleAxis(___windTime * RotateSpeed.x, Vector3.forward);
+            var ax = Quaternion.AngleAxis(__instance.windTime * RotateSpeed.x, Vector3.forward);
+            var ay = Quaternion.AngleAxis(__instance.windTime * RotateSpeed.y, Vector3.forward);
             wVectorX = ax * Vector2.one * RotateDistance.x;
             wVectorY = ay * Vector2.one * RotateDistance.y;
             NvWatersMovement.x = wVectorX.x * RotateDistance.x;
