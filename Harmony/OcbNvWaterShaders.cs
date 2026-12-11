@@ -170,31 +170,40 @@ public class OcbNvWaterShaders : MonoBehaviour
         insideRendering = true;
         Transform ccTransform = currentCamera.transform;
         ccLastpos = ccTransform.position;
-        CreateMirrorObjects(currentCamera, out reflectionCamera);
-        Vector3 pos = thisTransform.position;
-        Vector3 normal = thisTransform.up;
-        if (mirrorBackSide == true) normal = -normal;
-        UpdateCamera(currentCamera, reflectionCamera);
-        float d = -Vector3.Dot(normal, pos) - clipPlaneOffset.x;
-        Matrix4x4 reflection = Matrix4x4.zero;
-        CalculateReflectionMatrix(ref reflection, new Vector4(normal.x, normal.y, normal.z, d));
-        Vector3 newpos = reflection.MultiplyPoint(ccLastpos);
-        reflectionCamera.worldToCameraMatrix = currentCamera.worldToCameraMatrix * reflection;
-        Matrix4x4 projection = currentCamera.projectionMatrix;
-        CalculateObliqueMatrix(ref projection, ClipPlane(reflectionCamera, pos, normal, 1.0f, clipPlaneOffset.x));
-        reflectionCamera.projectionMatrix = projection;
-        reflectionCamera.cullingMask = ~(1 << 4) & reflectLayers.value;
-        reflectionCamera.targetTexture = reflectionTexture;
-        GL.invertCulling = true;
-        reflectionCamera.transform.position = newpos;
-        Vector3 euler = ccTransform.eulerAngles;
-        reflectionCamera.transform.eulerAngles = new Vector3(0, euler.y, euler.z);
-        reflectionCamera.Render();
-        reflectionCamera.transform.position = ccLastpos;
-        GL.invertCulling = false;
-        Material[] materials = thisRenderer.sharedMaterials;
-        foreach (Material mat in materials) if (mat.HasProperty("_MirrorReflectionTex")) mat.SetTexture("_MirrorReflectionTex", reflectionTexture);
-        insideRendering = false;
+        try
+        {
+            CreateMirrorObjects(currentCamera, out reflectionCamera);
+            if (reflectionCamera == null) return;
+            Vector3 pos = thisTransform.position;
+            Vector3 normal = thisTransform.up;
+            if (mirrorBackSide == true) normal = -normal;
+            UpdateCamera(currentCamera, reflectionCamera);
+            float d = -Vector3.Dot(normal, pos) - clipPlaneOffset.x;
+            Matrix4x4 reflection = Matrix4x4.zero;
+            CalculateReflectionMatrix(ref reflection, new Vector4(normal.x, normal.y, normal.z, d));
+            Vector3 newpos = reflection.MultiplyPoint(ccLastpos);
+            reflectionCamera.worldToCameraMatrix = currentCamera.worldToCameraMatrix * reflection;
+            Matrix4x4 projection = currentCamera.projectionMatrix;
+            CalculateObliqueMatrix(ref projection, ClipPlane(reflectionCamera, pos, normal, 1.0f, clipPlaneOffset.x));
+            reflectionCamera.projectionMatrix = projection;
+            reflectionCamera.cullingMask = ~(1 << 4) & reflectLayers.value;
+            reflectionCamera.targetTexture = reflectionTexture;
+            GL.invertCulling = true;
+            reflectionCamera.transform.position = newpos;
+            Vector3 euler = ccTransform.eulerAngles;
+            reflectionCamera.transform.eulerAngles = new Vector3(0, euler.y, euler.z);
+            reflectionCamera.Render();
+            reflectionCamera.transform.position = ccLastpos;
+            Material[] materials = thisRenderer.sharedMaterials;
+            foreach (Material mat in materials)
+                if (mat.HasProperty("_MirrorReflectionTex"))
+                    mat.SetTexture("_MirrorReflectionTex", reflectionTexture);
+        }
+        finally
+        {
+            GL.invertCulling = false;
+            insideRendering = false;
+        }
 
         //--------------
     }
@@ -216,7 +225,9 @@ public class OcbNvWaterShaders : MonoBehaviour
             oldReflectionTextureSize = textureSize;
         }
 
-        // reflectionCamera = reflectionCameras[currentCamera] as Camera;
+        reflectionCamera = reflectionCameras[currentCamera] as Camera;
+        if (reflectionCamera != null) return;
+
         GameObject go = new GameObject("Mirror Refl Camera id" + GetInstanceID() + " for " + currentCamera.GetInstanceID(), typeof(Camera), typeof(Skybox));
         reflectionCamera = go.GetComponent<Camera>();
         reflectionCamera.enabled = false;
