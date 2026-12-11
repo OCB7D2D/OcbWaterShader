@@ -213,6 +213,10 @@ ws set o _NormalMap1 7,13 // set uv offset
 
 - Update the water shader mod for compatibility with 7 Days to Die V3.4
 - Correct independent wind rotation speeds used in water shader animations
+- Fix foam softness and noise lacunarity settings in the water shader XML
+- Apply configured wave strength without overwriting the wave flow setting
+- Prevent water shader commands from failing before the mesh is available
+- Show the requested property name when querying water shader settings
 
 ### Version 0.5.0
 

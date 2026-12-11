@@ -120,6 +120,13 @@ public class WaterShaderCmd : ConsoleCmdAbstract
     public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
     {
 
+        if (MeshDescription.meshes == null ||
+            MeshDescription.MESH_WATER >= MeshDescription.meshes.Length)
+        {
+            Log.Warning("Water mesh is not available");
+            return;
+        }
+
         var mesh = MeshDescription.meshes[MeshDescription.MESH_WATER];
 
         if (_params.Count == 1)
@@ -159,7 +166,7 @@ public class WaterShaderCmd : ConsoleCmdAbstract
             switch (_params[0])
             {
                 case "get":
-                    Log.Out("Showing current value of {0}", _params[0]);
+                    Log.Out("Showing current value of {0}", _params[2]);
                     Log.Out(" details: {0}", GetMatProperty(mesh.material, _params[1], _params[2]));
                     Log.Out(" distant: {0}", GetMatProperty(mesh.materialDistant, _params[1], _params[2]));
                     return;

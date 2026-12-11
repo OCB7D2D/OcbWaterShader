@@ -162,7 +162,7 @@ public class WaterXmlConfig
         if (water.HasTexture("_NormalMap2")) water.SetTextureOffset("_NormalMap2", WaterXmlConfig.Normal2Offset);
         if (water.HasFloat("_NormalMap2Flow")) water.SetFloat("_NormalMap2Flow", WaterXmlConfig.NormalMap2Flow);
 
-        if (water.HasFloat("_WavesStrength")) water.SetFloat("_WavesFlow", WaterXmlConfig.WavesStrength);
+        if (water.HasFloat("_WavesStrength")) water.SetFloat("_WavesStrength", WaterXmlConfig.WavesStrength);
         if (water.HasTexture("_WavesNoise")) water.SetTexture("_WavesNoise", WaterXmlConfig.WavesNoise);
         if (water.HasTexture("_WavesNoise")) water.SetTextureScale("_WavesNoise", WaterXmlConfig.WavesScale);
         if (water.HasTexture("_WavesNoise")) water.SetTextureOffset("_WavesNoise", WaterXmlConfig.WavesOffset);
@@ -379,16 +379,16 @@ public class WaterXmlConfig
                         case "parallax-noise-amplitude": ParallaxNoiseAmplitude = ParseFloat(value); break;
                         case "parallax-noise-frequency": ParallaxNoiseFrequency = ParseFloat(value); break;
                         case "parallax-noise-scale": ParallaxNoiseScale = ParseFloat(value); break;
-                        case "parallax-noise-Lacunary": ParallaxNoiseLacunary = ParseFloat(value); break;
+                        case "parallax-noise-lacunary": ParallaxNoiseLacunary = ParseFloat(value); break;
                         // Configs for foam module
                         case "foam-color": FoamColor = ParseColor(value); break;
-                        case "foam-soft": FoamSoft = ParseColor(value); break;
+                        case "foam-soft": FoamSoft = ParseVector4(value); break;
                         case "foam-flow": FoamFlow = ParseFloat(value); break;
                         case "foam-gain": FoamGain = ParseFloat(value); break;
                         case "foam-amplitude": FoamAmplitude = ParseFloat(value); break;
                         case "foam-frequency": FoamFrequency = ParseFloat(value); break;
                         case "foam-scale": FoamScale = ParseFloat(value); break;
-                        case "foam-Lacunary": FoamLacunary = ParseFloat(value); break;
+                        case "foam-lacunary": FoamLacunary = ParseFloat(value); break;
                         // Configs for mirror module (not yet enabled)
                         case "mirror-color": MirrorColor = ParseColor(value); break;
                         case "mirror-depth-color": MirrorDepthColor = ParseColor(value); break;
